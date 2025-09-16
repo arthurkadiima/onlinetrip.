@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Amigo Open</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    .box { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .section { font-size: 24px; margin-bottom: 10px; }
+    .two-col { display: flex; gap: 40px; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 5px; }
+    .main-image img, .side-logo img { max-width: 100%; border-radius: 8px; }
+    .embarques .table { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; gap: 10px; }
+    .cell { background: #eaeaea; padding: 10px; border-radius: 4px; flex: 1; text-align: center; }
+    .time { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h1>Amigo Open <span id="price-combo">130,00</span></h1>
+
+<div class="box cortesias" style="margin-top:22px">
+  <h2 class="section">CORTESIAS</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>Open Bar</strong></li>
+      <li>Vodka tropical</li>
+      <li>Vodka sem sabor</li>
+      <li>Energéticos</li>
+      <li>Gelo</li>
+      <li>Salgados</li>
+      <li>Refrigerante</li>
+      <li>Água</li>
+    </ul>
+    <ul>
+      <li><strong>Cortesia</strong></li>
+      <li>Água</li>
+      <li>Refrigerante</li>
+      <li>Energéticos</li>
+      <li>Salgado</li>
+    </ul>
+  </div>
+</div>
+
+<div class="main-image">
+  <img id="mainImage" src="images/main.jpg" alt="Imagem Principal">
+</div>
+
+<div class="side-logo">
+  <img id="sideLogo" src="images/logo-circle.png" alt="Logo">
+</div>
+
+<div class="embarques">
+  <div class="table">
+    <div class="row">
+      <div class="cell" style="flex:1.6; font-size:34px">EMBARQUES</div>
+      <div class="cell time">7:00</div>
+      <div class="cell time">10:00</div>
+      <div class="cell time">12:30</div>
+    </div>
+    <div class="row">
+      <div class="cell">Carapicuíba</div>
+      <div class="cell time" id="car-1">7:00</div>
+      <div class="cell time" id="car-2">10:00</div>
+      <div class="cell time" id="car-3">12:30</div>
+    </div>
+    <div class="row">
+      <div class="cell">Osasco</div>
+      <div class="cell time">7:30</div>
+      <div class="cell time">10:30</div>
+      <div class="cell time">13:00</div>
+    </div>
+    <div class="row">
+      <div class="cell">Barra Funda</div>
+      <div class="cell time">8:35</div>
+      <div class="cell time">11:35</div>
+      <div class="cell time">13:45</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ativar edição direta no navegador
+  document.querySelectorAll('.editable').forEach(el => el.contentEditable = true);
+
+  // Trocar imagem via console
+  function replaceImage(id, src) {
+    const img = document.getElementById(id);
+    if (img) img.src = src;
+  }
+
+  // Atualizar preços via console
+  function setPrice(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  // Tornar elementos editáveis ao clicar duas vezes
+  document.querySelectorAll('.price-row, .table .cell').forEach(el => {
+    el.addEventListener('dblclick', () => {
+      el.contentEditable = true;
+      el.focus();
+    });
+  });
+</script>
+
+</body>
+</html>
